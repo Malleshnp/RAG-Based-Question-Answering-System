@@ -1,0 +1,76 @@
+# =========================
+# Python
+# =========================
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.so
+
+# Virtual Environments
+venv/
+env/
+.env/
+rag-gpu/
+conda-env/
+.conda/
+
+# =========================
+# Environment Variables
+# =========================
+.env
+.env.*
+*.env
+secrets.json
+
+# =========================
+# Logs
+# =========================
+logs/
+*.log
+
+# =========================
+# Jupyter
+# =========================
+.ipynb_checkpoints/
+
+# =========================
+# VS Code / IDE
+# =========================
+.vscode/
+.idea/
+
+# =========================
+# Vector Databases (RAG)
+# =========================
+chroma_db/
+chroma/
+faiss_index/
+*.faiss
+*.index
+qdrant_storage/
+
+# =========================
+# Large Files / Models
+# =========================
+models/
+checkpoints/
+*.bin
+*.pt
+*.pth
+*.onnx
+*.gguf
+
+# =========================
+# Data Files (Optional)
+# =========================
+data/
+*.csv
+*.parquet
+*.jsonl
+
+# =========================
+# OS Files
+# =========================
+.DS_Store
+Thumbs.db

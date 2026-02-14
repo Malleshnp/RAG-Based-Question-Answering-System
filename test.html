@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>RAG System - Test Page</title>
+</head>
+
+<body>
+    <h1>RAG System API Test</h1>
+    <div id="status">Testing connection...</div>
+    <button onclick="testAPI()">Test API Connection</button>
+    <pre id="result"></pre>
+
+    <script>
+        async function testAPI() {
+            const resultDiv = document.getElementById('result');
+            const statusDiv = document.getElementById('status');
+
+            try {
+                statusDiv.textContent = 'Testing /api/chat/new...';
+                const response = await fetch('/api/chat/new', { method: 'POST' });
+                const data = await response.json();
+
+                statusDiv.textContent = '✅ API is working!';
+                resultDiv.textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                statusDiv.textContent = '❌ API Error';
+                resultDiv.textContent = 'Error: ' + error.message;
+            }
+        }
+
+        // Auto test on load
+        window.onload = testAPI;
+    </script>
+</body>
+
+</html>

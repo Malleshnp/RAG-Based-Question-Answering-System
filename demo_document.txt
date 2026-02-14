@@ -1,0 +1,33 @@
+RAG Question Answering System - Demo Document
+
+What is RAG?
+RAG stands for Retrieval-Augmented Generation. It is a powerful AI technique that combines document retrieval with language model generation to provide accurate, context-aware answers.
+
+How RAG Works:
+1. Document Ingestion: Documents are split into smaller chunks and converted into vector embeddings
+2. Vector Storage: The embeddings are stored in a vector database (like FAISS) for efficient similarity search
+3. Query Processing: When a user asks a question, it's also converted to a vector embedding
+4. Retrieval: The system finds the most similar document chunks using cosine similarity
+5. Answer Generation: A language model generates an answer based on the retrieved context
+
+Benefits of RAG:
+- Provides accurate answers grounded in your documents
+- Reduces AI hallucinations by using actual document content
+- Scalable to large document collections
+- Can be updated with new documents without retraining models
+
+Key Components:
+- Embedding Model: Converts text to numerical vectors (we use sentence-transformers)
+- Vector Database: Stores and searches embeddings efficiently (we use FAISS)
+- LLM: Generates natural language answers (we use Ollama for local inference)
+- Chunking Strategy: Splits documents into manageable pieces with overlap for context
+
+Use Cases:
+RAG systems are ideal for customer support, research assistance, technical documentation search, legal document analysis, and any scenario where you need AI to answer questions based on specific documents rather than general knowledge.
+
+Performance Tips:
+- Use appropriate chunk sizes (500-1000 tokens works well)
+- Include chunk overlap to maintain context
+- Lower similarity thresholds find more results but may be less relevant
+- Use quality embedding models for better semantic understanding
+- Consider GPU acceleration for faster processing
