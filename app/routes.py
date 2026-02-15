@@ -39,7 +39,44 @@ def new_chat():
         db.commit()
         db.refresh(chat)
         chat_id = chat.id  # Access the ID before closing the session
-        return {"chat_id": chat_id}
+        return {"chat_id": chat_id, "title": chat.title}
+    finally:
+        db.close()
+
+@router.get("/chats")
+def list_chats():
+    db = SessionLocal()
+    try:
+        chats = db.query(Chat).order_by(Chat.created_at.desc()).all()
+        return [{"id": c.id, "title": c.title, "created_at": c.created_at.isoformat()} for c in chats]
+    finally:
+        db.close()
+
+@router.get("/chats/{chat_id}/messages")
+def get_chat_messages(chat_id: str):
+    db = SessionLocal()
+    try:
+        msgs = (
+            db.query(Message)
+            .filter(Message.chat_id == chat_id)
+            .order_by(Message.created_at.asc())
+            .all()
+        )
+        return [{"role": m.role, "content": m.content, "created_at": m.created_at.isoformat()} for m in msgs]
+    finally:
+        db.close()
+
+@router.put("/chats/{chat_id}")
+def update_chat(chat_id: str, data: dict):
+    db = SessionLocal()
+    try:
+        chat = db.query(Chat).filter(Chat.id == chat_id).first()
+        if not chat:
+            raise HTTPException(404, "Chat not found")
+        if "title" in data:
+            chat.title = data["title"]
+        db.commit()
+        return {"status": "updated"}
     finally:
         db.close()
 
@@ -62,6 +99,9 @@ async def upload(chat_id: str, file: UploadFile = File(...)):
 
     return {"document_id": doc_id}
 
+from fastapi.responses import StreamingResponse
+import json
+
 @router.post("/query")
 async def query(q: dict):
     chat_id = q["chat_id"]
@@ -70,21 +110,30 @@ async def query(q: dict):
     history = get_chat_history(chat_id)
     augmented = f"{history}\nUser: {question}"
 
-    chunks = retriever.retrieve(augmented, chat_id, q.get("top_k", 5))
+    chunks = retriever.retrieve(question, chat_id, q.get("top_k", settings.TOP_K_RESULTS))
     
-    if not chunks:
-        answer = ("I couldn't find relevant information in your uploaded documents to answer this question. "
-                 "Please upload documents related to your query, or rephrase your question.")
-    else:
-        answer = llm.generate(augmented, chunks)
-
+    # Save the user message immediately
     db = SessionLocal()
     db.add(Message(chat_id=chat_id, role="user", content=question))
-    db.add(Message(chat_id=chat_id, role="assistant", content=answer))
     db.commit()
     db.close()
 
-    return {"answer": answer, "sources": chunks}
+    async def event_generator():
+        full_answer = ""
+        # We need a way to pass chunks/sources as well, but for simplicity of "typing" 
+        # we stream the text and send sources at the end or in a header.
+        # Here we yield raw text chunks.
+        for text in llm.generate(augmented, chunks, stream=True):
+            full_answer += text
+            yield text
+        
+        # Save assistant message once finished
+        db = SessionLocal()
+        db.add(Message(chat_id=chat_id, role="assistant", content=full_answer))
+        db.commit()
+        db.close()
+
+    return StreamingResponse(event_generator(), media_type="text/plain")
 
 @router.delete("/documents/{document_id}")
 def delete_document(document_id: str):

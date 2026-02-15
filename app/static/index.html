@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>RAG Chat Assistant</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body data-theme="light">
+
+    <div class="app">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <img src="/static/images/logo.png" alt="RAG Chat Logo">
+                <div class="sidebar-toggle" onclick="toggleSidebar()">☰</div>
+            </div>
+            <button class="new-chat-btn" onclick="newChat()">
+                <span>➕</span>
+                <span>New Chat</span>
+            </button>
+            <div id="chatList">
+                <!-- Chat items will be injected here via app.js -->
+            </div>
+        </aside>
+
+        <!-- Chat -->
+        <main class="chat">
+            <!-- Fixed Header -->
+            <div class="chat-header">
+                <div class="header-inner">
+                    <div class="header-left"></div>
+                    <div class="header-title">RAG Assistant</div>
+                    <div class="header-right">
+                        <div class="theme-toggle" id="themeToggle" onclick="toggleTheme()">☀️</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="messages" class="messages">
+                <!-- Messages will be injected here via app.js -->
+            </div>
+
+            <div class="input-bar">
+                <div class="input-inner">
+                    <input type="file" id="fileInput" hidden="" accept=".pdf,.txt">
+                    <div class="input-container">
+                        <div class="input-actions-left">
+                            <button class="icon-btn" onclick="document.getElementById('fileInput').click()"
+                                title="Upload document">📎</button>
+                        </div>
+                        <textarea id="input" rows="1" placeholder="Message RAG Assistant..."></textarea>
+                        <div class="input-actions">
+                            <button class="send-btn" id="sendBtn" onclick="sendMessage()" disabled=""
+                                title="Send message">➤</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+
+</html>

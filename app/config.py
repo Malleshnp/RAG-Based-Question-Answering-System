@@ -13,12 +13,12 @@ class Settings:
     VECTOR_DB_DIR: str = os.getenv("VECTOR_DB_DIR", "vector_db")
 
     # Chunking
-    CHUNK_SIZE: int = int(os.getenv("CHUNK_SIZE", "500"))
-    CHUNK_OVERLAP: int = int(os.getenv("CHUNK_OVERLAP", "100"))
+    CHUNK_SIZE: int = int(os.getenv("CHUNK_SIZE", "1000"))
+    CHUNK_OVERLAP: int = int(os.getenv("CHUNK_OVERLAP", "200"))
 
     # Retrieval
-    TOP_K_RESULTS: int = int(os.getenv("TOP_K_RESULTS", "5"))
-    SIMILARITY_THRESHOLD: float = float(os.getenv("SIMILARITY_THRESHOLD", "0.3"))
+    TOP_K_RESULTS: int = int(os.getenv("TOP_K_RESULTS", "10"))
+    SIMILARITY_THRESHOLD: float = float(os.getenv("SIMILARITY_THRESHOLD", "0.25"))
 
     # Rate limiting (optional)
     QUERY_RATE_LIMIT: str = os.getenv("QUERY_RATE_LIMIT", "10/minute")

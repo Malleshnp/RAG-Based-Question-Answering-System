@@ -47,9 +47,34 @@ class DocumentProcessor:
         document_id: str,
         chat_id: str
     ):
-        text = self.extract_text(path, filename)
-        return self.chunk_text(text, {
+        print(f"[DEBUG] Processing document: {filename} (ID: {document_id})")
+        
+        ext = os.path.splitext(filename)[1].lower()
+        if ext == ".pdf":
+            try:
+                with open(path, "rb") as f:
+                    reader = PyPDF2.PdfReader(f)
+                    total_pages = len(reader.pages)
+                    print(f"[DEBUG] Extracting {total_pages} pages from PDF...")
+                    full_text = []
+                    for i, page in enumerate(reader.pages):
+                        text = page.extract_text() or ""
+                        full_text.append(text)
+                        if (i + 1) % 10 == 0:
+                            print(f"[DEBUG]   ... Extracted {i+1} pages")
+                    
+                    text = "\n".join(full_text)
+            except Exception as e:
+                print(f"[ERROR] Failed to extract PDF: {e}")
+                raise
+        else:
+            text = self.extract_text(path, filename)
+            
+        chunks = self.chunk_text(text, {
             "document_id": document_id,
             "filename": filename,
             "chat_id": chat_id
         })
+        
+        print(f"[DEBUG] Done! Created {len(chunks)} chunks from {filename}")
+        return chunks
