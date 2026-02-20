@@ -7,7 +7,7 @@ A powerful, intelligent Retrieval-Augmented Generation (RAG) system that allows 
 ## ✨ Key Features
 
 -   **📁 Multi-Document Support**: Upload PDFs and text files for analysis.
--   **🧠 Flexible LLM Integration**: Supports both local models (via **Ollama**) and cloud models (**Google Gemini Pro**).
+-   **🧠 Flexible LLM Integration: Supports local models (via Ollama) and cloud-based LLMs including OpenAI (GPT-4 / GPT-4o) and Google Gemini Pro, enabling easy model switching based on cost, latency, and privacy requirements.
 -   **🔍 Efficient Retrieval**: Uses FAISS (Facebook AI Similarity Search) and Sentence-Transformers for lightning-fast semantic search.
 -   **💬 Persistent Chat History**: Maintains conversation context using an SQLite database.
 -   **⚡ Real-time Interface**: Modern, responsive web interface for seamless interaction.
