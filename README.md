@@ -80,9 +80,7 @@ Create a `.env` file in the root directory:
 ```env
 # LLM Configuration
 LLM_MODE=ollama                # Options: "ollama" or "gemini"
-OLLAMA_URL=http://localhost:11434
-OLLAMA_MODEL=llama3.2
-GOOGLE_API_KEY=your_gemini_key_if_using
+
 
 # RAG Configuration
 CHUNK_SIZE=500
@@ -91,9 +89,7 @@ SIMILARITY_THRESHOLD=0.3
 TOP_K_RESULTS=5
 
 # Storage
-UPLOAD_DIR=uploads
-VECTOR_DB_DIR=vector_db
-```
+
 
 ### 6. Run the Application
 ```bash
